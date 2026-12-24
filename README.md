@@ -16,7 +16,7 @@ Built for RayesRP. Stack: `ox_lib`, `oxmysql`, `ns_bridge` (server identifier), 
 ## Requirements
 
 - [`ox_lib`](https://github.com/overextended/ox_lib)
-- `oxmysql`
+- [`oxmysql`](https://github.com/overextended/oxmysql)
 - [`ns_bridge`](https://github.com/RayesRP/ns_bridge)
 - MySQL database configured in `oxmysql`
 
