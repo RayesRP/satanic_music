@@ -108,8 +108,8 @@ local function normalizeTrack(track)
 end
 
 MySQL.ready(function()
-    MySQL.query.await([[
-        CREATE TABLE IF NOT EXISTS `satanic_music_playlists` (
+    MySQL.query.await(([[
+        CREATE TABLE IF NOT EXISTS `%s` (
             `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
             `identifier` VARCHAR(100) NOT NULL,
             `name` VARCHAR(60) NOT NULL,
@@ -121,7 +121,7 @@ MySQL.ready(function()
             PRIMARY KEY (`id`),
             KEY `idx_identifier` (`identifier`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
-    ]])
+    ]]):format(Config.DatabaseTable))
 
     local columns = MySQL.query.await(('SHOW COLUMNS FROM `%s`'):format(Config.DatabaseTable))
 
